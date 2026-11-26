@@ -54,4 +54,4 @@ python -m http.server 8765
 
 ## License
 
-[CC0 1.0 Universal](LICENSE)
+[MIT](LICENSE)
