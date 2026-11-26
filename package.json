@@ -1,0 +1,13 @@
+{
+  "name": "guoqiang-homepage",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Static academic homepage; weekly notes written in Markdown and built to HTML.",
+  "scripts": {
+    "build": "node build.mjs"
+  },
+  "devDependencies": {
+    "marked": "^18.3.0"
+  }
+}

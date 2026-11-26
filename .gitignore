@@ -1,23 +1,22 @@
-# Jekyll build output and caches
+# 依赖
+node_modules/
+
+# 构建缓存
 _site/
-_preview/
-.sass-cache/
 .jekyll-cache/
-.jekyll-metadata
+.sass-cache/
+_preview/
 
-# Ruby / Bundler local files
-.bundle/
-vendor/
-*.gem
-Gemfile.lock
-
-# Editor and operating-system files
+# 编辑器与系统文件
 .DS_Store
 Thumbs.db
 .vscode/
 
-# Local helper scripts
+# 本地辅助脚本
 git-update.sh
 
-# Private, local-only personal profile notes
+# 私有、仅本地的个人笔记
 /profiles/
+
+# 本地专用字体（Anthropic Serif，品牌字体，勿上传公开仓库）
+/assets/fonts/

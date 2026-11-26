@@ -1,0 +1,327 @@
+/* ------------------------------------------------------------------
+   Guoqiang Jia — 极简学术主页样式
+   · 自托管 Anthropic Serif 字体（本地，勿上传），中文回退宋体
+   · 相对路径，双击 index.html 即可本地预览
+   · 跟随系统浅色 / 深色
+------------------------------------------------------------------ */
+
+/* ---------- 字体：Anthropic Serif（本地自托管，勿上传） ---------- */
+@font-face {
+  font-family: "Anthropic Serif";
+  src: url("fonts/AnthropicSerif_en_Roman.woff2") format("woff2");
+  font-weight: 300 800;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Anthropic Serif";
+  src: url("fonts/AnthropicSerif_en_Italic.woff2") format("woff2");
+  font-weight: 300 800;
+  font-style: italic;
+  font-display: swap;
+}
+
+:root {
+  --bg: #ffffff;
+  --fg: #1f2328;
+  --muted: #6a737d;
+  --border: #e6e8eb;
+  --link: #0b5cad;
+  --link-hover: #084a8f;
+  --code-bg: #f6f8fa;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0e1116;
+    --fg: #e6edf3;
+    --muted: #9199a1;
+    --border: #262c34;
+    --link: #6cb6ff;
+    --link-hover: #9acbff;
+    --code-bg: #161b22;
+  }
+}
+
+* { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: "Anthropic Serif", "Songti SC", "STSong", "SimSun",
+    "Noto Serif CJK SC", "Source Han Serif SC", Georgia, serif;
+  font-size: 16px;
+  line-height: 1.72;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+.container {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 48px 24px 64px;
+}
+
+a {
+  color: var(--link);
+  text-decoration: none;
+}
+a:hover {
+  color: var(--link-hover);
+  text-decoration: underline;
+}
+
+/* ---------- 顶部个人信息 ---------- */
+
+.profile {
+  text-align: center;
+  padding-bottom: 28px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 34px;
+}
+
+/* 参考 Apple 管理层页面的图片展示：无边框、无圆角、无阴影，
+   干净的矩形肖像 + 下方姓名/身份说明，留白充足。 */
+.profile .avatar {
+  width: 180px;
+  height: 240px; /* 3:4 竖版照片 */
+  object-fit: cover;
+  object-position: center top;
+  display: block;
+  margin: 0 auto 24px;
+  border-radius: 0;
+  box-shadow: none;
+  background: #f5f5f7; /* 中性浅灰底，呼应 Apple 的影棚背景 */
+}
+
+.profile h1 {
+  margin: 0 0 4px;
+  font-size: 1.7rem;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+}
+
+.profile .role {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.98rem;
+}
+
+.profile .meta {
+  margin: 4px 0 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.profile .links {
+  margin: 18px 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px 20px;
+  font-size: 0.95rem;
+}
+.profile .links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+}
+.profile .links svg {
+  width: 16px;
+  height: 16px;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* ---------- 正文 ---------- */
+
+section { margin: 0; }
+
+h2 {
+  font-size: 1.06rem;
+  font-weight: 650;
+  margin: 2.1rem 0 0.7rem;
+}
+
+h2:first-child { margin-top: 0; }
+
+p { margin: 0.7rem 0; }
+
+ul { margin: 0.6rem 0; padding-left: 1.25rem; }
+li { margin: 0.3rem 0; }
+
+.news { list-style: none; padding: 0; }
+.news li {
+  display: flex;
+  gap: 14px;
+  padding: 0.35rem 0;
+}
+.news .year {
+  flex: none;
+  width: 3.2rem;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- 周记列表 ---------- */
+
+.page-head {
+  margin-bottom: 28px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--border);
+}
+.page-head h1 {
+  margin: 0 0 6px;
+  font-size: 1.5rem;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+}
+.page-head p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.weekly-list { list-style: none; padding: 0; margin: 0; }
+.weekly-item {
+  padding: 18px 0;
+  border-bottom: 1px solid var(--border);
+}
+.weekly-item:last-child { border-bottom: none; }
+.weekly-item h2 {
+  margin: 0;
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+.weekly-item .date {
+  color: var(--muted);
+  font-size: 0.82rem;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.02em;
+}
+.weekly-item .summary {
+  margin: 6px 0 0;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+/* ---------- 周记详情 ---------- */
+
+.back {
+  display: inline-block;
+  font-size: 0.9rem;
+  color: var(--muted);
+  margin-bottom: 22px;
+}
+.back:hover { color: var(--link); text-decoration: none; }
+
+.post-header { margin-bottom: 26px; }
+.post-header h1 {
+  margin: 0 0 10px;
+  font-size: 1.55rem;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+  line-height: 1.35;
+}
+.post-meta {
+  color: var(--muted);
+  font-size: 0.86rem;
+  font-variant-numeric: tabular-nums;
+}
+.post-meta span + span::before {
+  content: " · ";
+  margin: 0 2px;
+}
+.post-summary {
+  margin: 12px 0 0;
+  color: var(--muted);
+  font-style: italic;
+}
+
+.post-tags {
+  margin: 8px 0 0;
+  color: var(--muted);
+  font-size: 0.82rem;
+  letter-spacing: 0.02em;
+}
+
+.post-content h2 {
+  font-size: 1.12rem;
+  margin: 2rem 0 0.6rem;
+}
+.post-content blockquote {
+  margin: 1rem 0;
+  padding: 2px 0 2px 16px;
+  border-left: 3px solid var(--border);
+  color: var(--muted);
+}
+.post-content blockquote p { margin: 0.3rem 0; }
+
+.post-content table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1rem 0;
+  font-size: 0.9rem;
+  display: block;
+  overflow-x: auto;
+}
+.post-content th,
+.post-content td {
+  border: 1px solid var(--border);
+  padding: 6px 10px;
+  text-align: left;
+  vertical-align: top;
+}
+.post-content th { background: var(--code-bg); font-weight: 600; }
+
+.post-content code {
+  background: var(--code-bg);
+  padding: 0.1em 0.35em;
+  border-radius: 4px;
+  font-size: 0.9em;
+  font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+}
+
+.post-nav {
+  display: flex;
+  gap: 24px;
+  justify-content: space-between;
+  margin-top: 44px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border);
+  font-size: 0.9rem;
+}
+.post-nav a {
+  display: flex;
+  flex-direction: column;
+  max-width: 48%;
+}
+.post-nav .dir { color: var(--muted); font-size: 0.8rem; }
+.post-nav .next { margin-left: auto; text-align: right; }
+
+/* ---------- 页脚 ---------- */
+
+footer {
+  margin-top: 56px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 0.85rem;
+  text-align: center;
+}
+footer p { margin: 0; }
+
+@media (max-width: 480px) {
+  .container { padding: 32px 18px 48px; }
+  .profile h1 { font-size: 1.45rem; }
+  .post-nav { flex-direction: column; gap: 12px; }
+  .post-nav a { max-width: 100%; }
+  .post-nav .next { text-align: left; margin-left: 0; }
+}
