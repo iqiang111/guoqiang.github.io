@@ -18,3 +18,6 @@ Thumbs.db
 
 # Local helper scripts
 git-update.sh
+
+# Private, local-only personal profile notes
+/profiles/

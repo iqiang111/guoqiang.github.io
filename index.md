@@ -22,15 +22,10 @@ Currently, I am working on unsupervised anomaly prediction for multivariate time
 ## News
 
 * **[2026]** I am working on unsupervised multivariate time series anomaly prediction.
-* **[2025]** I started my M.S. study at Hefei University of Technology.happy😊...
+* **[2025]** I started my M.S. study at Hefei University of Technology.
 
 ## Contact
 
 * Email: [2025170751@mail.hfut.edu.cn](mailto:2025170751@mail.hfut.edu.cn)
 * ORCID: [0009-0000-6089-3312](https://orcid.org/0009-0000-6089-3312)
 * GitHub: [iqiang111](https://github.com/iqiang111)
-
-<!-- 暂时没有出版物和 服务经历 正在努力ing fighting -->
-<!-- {% include_relative _includes/publications.md %}
-
-{% include_relative _includes/services.md %} -->
